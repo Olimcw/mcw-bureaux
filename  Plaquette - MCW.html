@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Montréal CoWork — Bureaux Privés à Louer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--c:#33BAD1;--o:#F47920;--g:#5BAF8E;--v:#7B5EA7;--b:#F5F1E9;--dk:#1C2B35;--mt:#6B7E8A;--ru:#D8D2C8;--wh:#FFFFFF;--of:#FAFAF7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--of);color:var(--dk);line-height:1.6;max-width:920px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'DM Serif Display',serif;line-height:1.1;color:var(--dk)}
+.mono{font-family:'IBM Plex Mono',monospace}
+.ey{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--c);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.ey::after{content:'';display:block;width:28px;height:1px;background:var(--c);opacity:.5}
+.ey.or{color:var(--o)}.ey.or::after{background:var(--o)}
+
+/* HEADER */
+.hd{background:var(--dk);padding:0 40px;display:flex;justify-content:space-between;align-items:center;height:60px;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font-family:'DM Serif Display',serif;font-size:19px;color:#fff}.logo em{color:var(--c);font-style:normal}
+.hn{display:flex;gap:7px}
+.np{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:40px;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);transition:all .2s}
+.np:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.np.ct{background:var(--c);border-color:var(--c);color:var(--dk);font-weight:600}
+.np.ct:hover{background:#29a8bd}
+
+/* URGENCE */
+.urg{background:var(--o);padding:13px 40px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.urg-title{font-family:'DM Serif Display',serif;font-size:17px;color:#fff}
+.urg-sub{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.urg-btn{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:8px 18px;border-radius:40px;background:#fff;color:var(--o);font-weight:600;white-space:nowrap;transition:all .2s}
+.urg-btn:hover{background:var(--dk);color:#fff}
+
+/* HERO */
+.hero{background:var(--dk);padding:52px 40px;display:grid;grid-template-columns:1fr 270px;gap:32px;align-items:center}
+.kk{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--c);margin-bottom:16px}
+.ht{font-family:'DM Serif Display',serif;font-size:48px;color:#fff;line-height:1.02;margin-bottom:18px}
+.ht em{font-style:italic;color:var(--c)}
+.hb{font-size:14px;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:22px;max-width:420px}
+.hpls{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px;align-items:center}
+.hp{font-family:'IBM Plex Mono',monospace;font-size:10px;padding:5px 12px;border-radius:40px;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);white-space:nowrap}
+.hp.ac{border-color:rgba(51,186,209,.5);color:var(--c)}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:12px 24px;border-radius:40px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;border:none;display:inline-block;transition:all .2s}
+.bp{background:var(--c);color:var(--dk)}.bp:hover{background:#29a8bd}
+.bs{background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2)}.bs:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.hcards{display:flex;flex-direction:column;gap:10px}
+.hc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px 20px;transition:all .2s}
+.hc:hover{background:rgba(255,255,255,.09)}
+.hc.pr{border-color:rgba(244,121,32,.3)}
+.hctop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hcfl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--c)}
+.hc.pr .hcfl{color:var(--o)}
+.hcn{font-family:'IBM Plex Mono',monospace;font-size:10px;padding:2px 9px;border-radius:20px;background:rgba(51,186,209,.12);color:var(--c)}
+.hc.pr .hcn{background:rgba(244,121,32,.12);color:var(--o)}
+.hc h3{font-family:'DM Serif Display',serif;font-size:16px;color:#fff;margin-bottom:5px}
+.hc p{font-size:11px;color:rgba(255,255,255,.5);line-height:1.5}
+
+/* SECTIONS */
+.sec{padding:48px 40px}
+.sw{background:var(--wh)}.sb{background:var(--b)}.sd{background:var(--dk)}
+.sh{font-size:34px;margin-bottom:10px}
+.sh em{font-style:italic;color:var(--c)}
+.sh.or em{color:var(--o)}
+.intro{font-size:14px;color:var(--mt);line-height:1.8;margin-bottom:28px;max-width:600px}
+
+/* VIDEO */
+.yt{display:block;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:16/9;background:#0d2030;border:1px solid rgba(51,186,209,.2)}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.7;transition:opacity .3s}
+.yt:hover img{opacity:.85}
+.yt-ov{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.yt-btn{width:68px;height:68px;background:var(--c);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.yt:hover .yt-btn{background:#29a8bd;transform:scale(1.05)}
+.yt-lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(28,43,53,.85);padding:7px 18px;border-radius:40px}
+
+/* PITCH */
+.pitch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px}
+.pp{background:var(--b);border-radius:12px;padding:24px;position:relative;overflow:hidden;border-left:3px solid var(--c)}
+.pp h4{font-family:'DM Serif Display',serif;font-size:17px;color:var(--dk);margin-bottom:7px}
+.pp p{font-size:13px;color:var(--mt);line-height:1.65}
+.pp .tag{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:8px;display:block}
+
+/* CREDITS */
+.credits{background:var(--dk);border-radius:14px;padding:32px;border:1px solid rgba(51,186,209,.2);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.cr-left h3{font-family:'DM Serif Display',serif;font-size:22px;color:#fff;margin-bottom:8px}
+.cr-left p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.7}
+.cr-rows{display:flex;flex-direction:column;gap:8px}
+.cr-row{display:flex;justify-content:space-between;align-items:center;padding:11px 15px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.cr-lbl{font-size:13px;color:rgba(255,255,255,.8)}
+.cr-val{font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 10px;border-radius:20px}
+.cv-c{background:rgba(51,186,209,.15);color:var(--c)}
+.cv-g{background:rgba(91,175,142,.15);color:var(--g)}
+.cv-o{background:rgba(244,121,32,.15);color:var(--o)}
+.cv-v{background:rgba(123,94,167,.15);color:#B87FD4}
+
+/* PHOTOS */
+.moz{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:185px 185px;gap:8px;margin-bottom:8px}
+.moz img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.moz .big{grid-column:1/3;grid-row:1/3}
+.pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pg3 img,.pg2 img,.pg4 img{display:block;border-radius:10px;object-fit:cover;width:100%}
+.pg3 img{aspect-ratio:4/3}
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pg2 img{aspect-ratio:3/2}
+.pg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pg4 img{aspect-ratio:1}
+
+/* BUREAUX */
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.bl{display:flex;flex-direction:column;gap:5px}
+.br{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-radius:10px;background:var(--wh);border:1px solid var(--ru);transition:all .2s;gap:8px}
+.br:hover{border-color:var(--c);box-shadow:0 2px 10px rgba(51,186,209,.1)}
+.br.e3:hover{border-color:var(--o);box-shadow:0 2px 10px rgba(244,121,32,.1)}
+.br.att{opacity:.6;border-style:dashed}
+.brl{display:flex;align-items:center;gap:10px;flex:1}
+.brn{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;color:var(--dk);min-width:38px}
+.brc{font-size:12px;color:var(--mt)}
+.brr{display:flex;align-items:center;gap:7px}
+.brf{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:20px}
+.win{color:var(--g);background:rgba(91,175,142,.1)}
+.int{color:var(--c);background:rgba(51,186,209,.1)}
+.vue{color:var(--o);background:rgba(244,121,32,.1)}
+.prx{color:var(--v);background:rgba(123,94,167,.1)}
+.brd{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 4px rgba(91,175,142,.7);flex-shrink:0}
+.brd.o{background:var(--o);box-shadow:0 0 4px rgba(244,121,32,.7)}
+.brd.grey{background:var(--ru);box-shadow:none}
+.att-lbl{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--mt)}
+.br-note{font-size:11px;color:var(--mt);margin-top:8px;font-style:italic;line-height:1.5}
+
+/* HIGHLIGHT CARDS */
+.fhc{border-radius:12px;padding:22px}
+.c1{background:#0d2030;border:1px solid rgba(51,186,209,.2)}
+.c3{background:#2a1400;border:1px solid rgba(244,121,32,.2)}
+.fhc h3{font-family:'DM Serif Display',serif;font-size:18px;color:#fff;margin-bottom:8px}
+.fhc p{font-size:12px;color:rgba(255,255,255,.6);line-height:1.65}
+.fhc ul{margin-top:12px;list-style:none;display:flex;flex-direction:column;gap:6px}
+.fhc ul li{font-size:12px;color:rgba(255,255,255,.8);display:flex;align-items:flex-start;gap:8px}
+.fhc ul li::before{content:'—';font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--c);flex-shrink:0;margin-top:2px}
+.c3 ul li::before{color:var(--o)}
+
+/* SUITE PRIVEE */
+.suite{background:linear-gradient(135deg,#2a1400,#1C2B35);border:1px solid rgba(244,121,32,.3);border-radius:12px;padding:24px;margin-top:12px}
+.suite h3{font-family:'DM Serif Display',serif;font-size:19px;color:#fff;margin-bottom:8px}
+.suite p{font-size:12px;color:rgba(255,255,255,.6);line-height:1.65;margin-bottom:14px}
+.suite-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.suite-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:rgba(244,121,32,.12);color:var(--o);border:1px solid rgba(244,121,32,.2)}
+.suite-btn{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:9px 20px;border-radius:40px;background:var(--o);color:#fff;font-weight:600;display:inline-block;transition:all .2s}
+.suite-btn:hover{background:#d96a10}
+
+/* SALLES & CABINES */
+.sr{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.sr-img img{width:100%;height:100%;object-fit:cover;display:block;min-height:240px}
+.sr-txt{padding:28px;display:flex;flex-direction:column;justify-content:center}
+.sr-bg-b{background:var(--b)}
+.sr-bg-dk{background:var(--dk)}
+.sr-txt h3{font-family:'DM Serif Display',serif;font-size:20px;margin-bottom:8px}
+.sr-bg-dk h3{color:#fff}
+.sr-txt p{font-size:12px;line-height:1.7}
+.sr-bg-b p{color:var(--mt)}
+.sr-bg-dk p{color:rgba(255,255,255,.6)}
+.sr-feats{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.sr-f{font-size:12px;display:flex;align-items:center;gap:8px}
+.sr-bg-b .sr-f{color:var(--dk)}
+.sr-bg-dk .sr-f{color:rgba(255,255,255,.8)}
+.sr-f::before{content:'—';font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--c)}
+.sr-bg-dk .sr-f::before{color:var(--o)}
+
+/* AVANTAGES */
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(0,0,0,.07);border-radius:14px;overflow:hidden}
+.ac{background:var(--wh);padding:26px 22px;position:relative;overflow:hidden;transition:background .2s}
+.ac::after{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.ac:hover::after{transform:scaleX(1)}
+.ac:hover{background:var(--of)}
+.ac h3{font-family:'DM Serif Display',serif;font-size:16px;margin-bottom:7px}
+.ac p{font-size:12px;color:var(--mt);line-height:1.65}
+.ac-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:8px;display:block}
+
+/* DUREES */
+.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--ru);border-radius:14px;overflow:hidden}
+.dc{background:var(--wh);padding:26px 18px;text-align:center;position:relative;transition:all .2s;cursor:default}
+.dc:hover{background:var(--dk)}
+.dc:hover .dl,.dc:hover .dd{color:rgba(255,255,255,.6)}
+.dc:hover .dt{color:#fff}
+.dc.st{background:var(--dk)}
+.dc.st .dt{color:#fff}.dc.st .dl{color:rgba(255,255,255,.7)}.dc.st .dd{color:rgba(255,255,255,.45)}
+.dbg{position:absolute;top:10px;right:10px;font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:20px;background:var(--c);color:var(--dk);font-weight:600}
+.dl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mt);margin-bottom:6px}
+.dt{font-family:'DM Serif Display',serif;font-size:20px;color:var(--dk);margin-bottom:6px}
+.dd{font-size:11px;color:var(--mt);line-height:1.5}
+
+/* COMMUNAUTE */
+.cb{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden;min-height:240px;margin-bottom:10px}
+.cb-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cb-txt{background:var(--dk);padding:30px;display:flex;flex-direction:column;justify-content:center}
+.cb-txt h3{font-family:'DM Serif Display',serif;font-size:20px;color:#fff;margin-bottom:10px}
+.cb-txt p{font-size:12px;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:16px}
+.cb-stats{display:flex;gap:16px}
+.cbs{border-left:2px solid var(--c);padding-left:10px}
+.cbs .num{font-family:'DM Serif Display',serif;font-size:24px;color:#fff;display:block}
+.cbs .lbl{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+
+/* INCLUS */
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ic{background:var(--wh);border:1px solid var(--ru);border-radius:12px;padding:22px 16px;text-align:center;transition:all .2s}
+.ic:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.ic h4{font-size:13px;font-weight:600;color:var(--dk);margin-bottom:5px}
+.ic p{font-size:11px;color:var(--mt);line-height:1.5}
+.ic-icon{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:10px;display:block}
+
+/* CIBLES */
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cc{background:var(--wh);border:1px solid var(--ru);border-radius:12px;padding:24px 20px;transition:all .2s}
+.cc:hover{border-color:var(--c);box-shadow:0 5px 20px rgba(51,186,209,.09);transform:translateY(-2px)}
+.cc.hl{background:var(--dk);border-color:rgba(244,121,32,.3)}
+.cc.hl:hover{border-color:var(--o)}
+.cc h3{font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:7px}
+.cc.hl h3{color:#fff}
+.cc p{font-size:12px;color:var(--mt);line-height:1.6}
+.cc.hl p{color:rgba(255,255,255,.55)}
+.cc-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:8px;display:block}
+.cc.hl .cc-tag{color:var(--o)}
+.ctgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.ctg{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px;background:rgba(51,186,209,.08);color:var(--c);border:1px solid rgba(51,186,209,.15)}
+.cc.hl .ctg{background:rgba(244,121,32,.1);color:var(--o);border-color:rgba(244,121,32,.2)}
+
+/* CTA */
+.ctas{background:var(--dk);padding:60px 40px;text-align:center}
+.ctas h2{font-family:'DM Serif Display',serif;font-size:40px;color:#fff;margin-bottom:12px}
+.ctas h2 em{color:var(--c);font-style:italic}
+.ctas p{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:32px}
+.cpls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.cpl{display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:50px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;transition:all .2s}
+.cpl:hover{background:rgba(51,186,209,.12);border-color:var(--c)}
+.pla{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);display:block;margin-bottom:1px}
+.pva{font-size:13px;font-weight:500}
+
+/* FOOTER */
+.ft{background:#111820;padding:24px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.flo{font-family:'DM Serif Display',serif;font-size:17px;color:rgba(255,255,255,.6)}.flo em{color:var(--c);font-style:normal}
+.fbs{display:flex;gap:7px}
+.fb{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.3)}
+.hr{height:1px;background:var(--ru);margin:0 40px}
+.sb .br{background:var(--b)}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  body { max-width: 100%; }
+  .hd { padding: 0 16px; height: 52px; }
+  .urg { padding: 12px 16px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .hero { grid-template-columns: 1fr; padding: 36px 16px; }
+  .hcards { display: none; }
+  .ht { font-size: 36px; }
+  .hb { font-size: 13px; }
+  .hbtns { flex-direction: column; }
+  .btn { text-align: center; }
+  .sec { padding: 36px 16px; }
+  .sh { font-size: 26px; }
+  .pitch { grid-template-columns: 1fr; }
+  .credits { grid-template-columns: 1fr; }
+  .moz { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .moz .big { grid-column: 1/3; grid-row: auto; height: 200px; }
+  .moz img { height: 140px; }
+  .pg3 { grid-template-columns: 1fr 1fr; }
+  .pg3 img { aspect-ratio: 1; }
+  .pg4 { grid-template-columns: 1fr 1fr; }
+  .fs { grid-template-columns: 1fr; gap: 20px; }
+  .pg2 { grid-template-columns: 1fr; }
+  .pg2 img { aspect-ratio: 16/9; }
+  .sr { grid-template-columns: 1fr; }
+  .sr-img img { min-height: 200px; }
+  .ag { grid-template-columns: 1fr; }
+  .dg { grid-template-columns: 1fr 1fr; }
+  .cb { grid-template-columns: 1fr; }
+  .cb-img { height: 200px; }
+  .cb-img img { height: 200px; }
+  .ig { grid-template-columns: 1fr 1fr; }
+  .cg { grid-template-columns: 1fr; }
+  .stg { grid-template-columns: 1fr; }
+  .cpls { flex-direction: column; align-items: center; }
+  .cpl { width: 100%; max-width: 320px; }
+  .ft { padding: 20px 16px; flex-direction: column; text-align: center; }
+  .fbs { flex-wrap: wrap; justify-content: center; }
+  .hr { margin: 0 16px; }
+  .ctas { padding: 48px 16px; }
+  .ctas h2 { font-size: 30px; }
+  .suite { padding: 18px; }
+  .suite-tags { gap: 5px; }
+  .credits { padding: 22px 18px; gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hd">
+  <div class="logo">Montréal <em>CoWork</em></div>
+  <nav class="hn"><a href="mailto:olivier.daniel@montrealcowork.com?subject=Visite — bureaux privés MCW" class="np ct">Planifier une visite</a></nav>
+</header>
+
+<!-- URGENCE -->
+<div class="urg">
+  <span class="urg-title">13 bureaux disponibles — disponibilité limitée</span>
+  <span class="urg-sub">Réponse sous 24h</span>
+  <a href="mailto:olivier.daniel@montrealcowork.com?subject=Demande de soumission — bureau privé MCW" class="urg-btn">Demander une soumission</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="kk">Plateau Mont-Royal · 4388 Saint-Denis · B Corp certifié</p>
+    <h1 class="ht">Vos prochains<br><em>bureaux</em> sont ici.</h1>
+    <p class="hb">13 bureaux privés répartis sur deux étages, conçus pour allier confidentialité, performance et synergie. Sans les contraintes d'un bail traditionnel.</p>
+    <div class="hpls">
+      <span class="hp ac">13 bureaux dispo</span>
+      <span class="hp">3 à 12 postes</span>
+      <span class="hp">1er étage</span>
+      <span class="hp">3e étage</span>
+      <span class="hp">Dès la semaine</span>
+    </div>
+    <div class="hbtns">
+      <a href="mailto:olivier.daniel@montrealcowork.com?subject=Demande de soumission — bureau privé MCW" class="btn bp">Demander une soumission</a>
+      <a href="mailto:olivier.daniel@montrealcowork.com?subject=Visite — bureaux privés MCW" class="btn bs">Planifier une visite</a>
+    </div>
+  </div>
+  <div class="hcards">
+    <div class="hc">
+      <div class="hctop"><span class="hcfl">Suite 100 · 1er étage</span><span class="hcn">8 bureaux</span></div>
+      <h3>Design industriel · 3–9 postes</h3>
+      <p>Cloisons vitrées, terrazzo, vue sur rue Saint-Denis.</p>
+    </div>
+    <div class="hc pr">
+      <div class="hctop"><span class="hcfl">Suite 300 · 3e étage</span><span class="hcn">6 bureaux</span></div>
+      <h3>Vue Mont-Royal · 3–12 postes</h3>
+      <p>Ultra-lumineux. Coin cuisine. Bail jusqu'à 2 ans.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="sec sd">
+  <p class="ey" style="color:var(--c);">Visite virtuelle</p>
+  <h2 class="sh" style="color:#fff;margin-bottom:22px;">Découvrez <em>l'espace</em><br>avant de venir.</h2>
+  <a href="https://www.youtube.com/watch?v=JY5_Ix5VOAg" target="_blank" class="yt">
+    <img src="https://img.youtube.com/vi/JY5_Ix5VOAg/maxresdefault.jpg" alt="Montréal CoWork — Visite virtuelle">
+    <div class="yt-ov">
+      <div class="yt-btn">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <span class="yt-lbl">Voir la vidéo sur YouTube</span>
+    </div>
+  </a>
+</section>
+
+<!-- PITCH + CREDITS -->
+<section class="sec sw" id="espaces">
+  <p class="ey">Pourquoi MCW</p>
+  <h2 class="sh" style="margin-bottom:8px;">Au-delà<br><em>des quatre murs.</em></h2>
+  <p class="intro">Des espaces de travail privés pensés pour les équipes qui veulent performer — avec la flexibilité d'adapter leur engagement à leur croissance.</p>
+
+  <div class="pitch">
+    <div class="pp">
+      <span class="tag">Design &amp; bien-être</span>
+      <h4>Un espace qui inspire</h4>
+      <p>Cloisons vitrées, lumière naturelle, bureaux ergonomiques assis-debout. Travaillez dans la clarté et restez dynamique tout au long de la journée.</p>
+    </div>
+    <div class="pp">
+      <span class="tag">Productivité sans compromis</span>
+      <h4>20 cabines téléphoniques privées</h4>
+      <p>Accès illimité à des cabines insonorisées pour vos appels confidentiels, entretiens et moments de concentration — sans déranger votre équipe.</p>
+    </div>
+    <div class="pp">
+      <span class="tag">Ultra-flexibilité</span>
+      <h4>À votre rythme</h4>
+      <p>Un besoin pour une semaine? Un mois? Six mois ou un an? Notre offre s'adapte à votre réalité, sans les contraintes d'un bail traditionnel.</p>
+    </div>
+    <div class="pp">
+      <span class="tag">Réseau &amp; opportunités</span>
+      <h4>500+ membres actifs</h4>
+      <p>Vous ne louez pas qu'un bureau — vous rejoignez un réseau. Partenariats, clients, collaborations : les opportunités naissent ici naturellement.</p>
+    </div>
+  </div>
+
+  <!-- CREDITS DE LOCATION -->
+  <div class="credits">
+    <div class="cr-left">
+      <p class="ey" style="margin-bottom:10px;">Inclus dans votre forfait</p>
+      <h3>Crédits de location</h3>
+      <p>Chaque bureau privé inclut des crédits mensuels utilisables pour les salles de réunion et les cabines téléphoniques. Plus votre engagement est long, plus vous en bénéficiez.</p>
+    </div>
+    <div class="cr-rows">
+      <div class="cr-row"><span class="cr-lbl">Semaine / Mensuel</span><span class="cr-val cv-c">Crédits de base</span></div>
+      <div class="cr-row"><span class="cr-lbl">6 mois</span><span class="cr-val cv-g">Crédits bonifiés</span></div>
+      <div class="cr-row"><span class="cr-lbl">1 an</span><span class="cr-val cv-o">Crédits premium</span></div>
+      <div class="cr-row"><span class="cr-lbl">2 ans — Suite 300</span><span class="cr-val cv-v">Crédits maximaux</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- SUITE 100 -->
+<section class="sec sw">
+  <p class="ey">Suite 100 · 1er étage</p>
+  <h2 class="sh" style="margin-bottom:8px;">Design industriel,<br><em>lumière de rue.</em></h2>
+  <p class="intro">Cloisons vitrées noires, plafonds exposés, rails de spots, terrazzo au sol, bureaux assis-debout. Une esthétique industrielle chic qui donne envie de venir travailler.</p>
+
+  <div class="moz" style="margin-bottom:8px;">
+    <img class="big" src="https://i.postimg.cc/43Tgmz7n/IMG-6265.jpg" alt="Suite 100 — bureau principal MCW">
+    <img src="https://i.postimg.cc/FRNNnjNn/IMG-6262.jpg" alt="Suite 100 — cloison vitrée MCW">
+    <img src="https://i.postimg.cc/MG8SvyMG/IMG-6264.jpg" alt="Suite 100 — tableau blanc MCW">
+  </div>
+  <div class="pg3" style="margin-bottom:28px;">
+    <img src="https://i.postimg.cc/KYy2Rnk8/IMG-6263.jpg" alt="Suite 100 — espace de travail MCW">
+    <img src="https://i.postimg.cc/q7dTz8hy/IMG-6267.jpg" alt="Suite 100 — couloir MCW">
+    <img src="https://i.postimg.cc/k5dmBx6x/IMG-6269.jpg" alt="Suite 100 — bureau vue rue MCW">
+  </div>
+
+  <div class="fs">
+    <div>
+      <p class="ey" style="margin-bottom:12px;">Bureaux disponibles</p>
+      <div class="bl">
+        <div class="br att">
+          <div class="brl"><span class="brn">101</span><span class="brc">3 postes</span></div>
+          <div class="brr"><span class="brf win">Fenêtre</span><span class="att-lbl">En attente</span><div class="brd grey"></div></div>
+        </div>
+        <div class="br att">
+          <div class="brl"><span class="brn">102</span><span class="brc">4 postes</span></div>
+          <div class="brr"><span class="brf win">Fenêtre</span><span class="att-lbl">En attente</span><div class="brd grey"></div></div>
+        </div>
+        <div class="br">
+          <div class="brl"><span class="brn">103</span><span class="brc">9 postes</span></div>
+          <div class="brr"><span class="brf win">Fenêtre</span><div class="brd"></div></div>
+        </div>
+        <div class="br">
+          <div class="brl"><span class="brn">104</span><span class="brc">9 postes</span></div>
+          <div class="brr"><span class="brf win">Fenêtre</span><div class="brd"></div></div>
+        </div>
+        <div class="br">
+          <div class="brl"><span class="brn">105</span><span class="brc">8 postes</span></div>
+          <div class="brr"><span class="brf win">Fenêtre</span><div class="brd"></div></div>
+        </div>
+      </div>
+      <p class="br-note">Les bureaux en attente font l'objet d'une confirmation sous 48h. Contactez-nous pour obtenir la priorité.</p>
+    </div>
+    <div class="fhc c1">
+      <h3>Pour qui?</h3>
+      <ul>
+        <li>Équipes tech et SaaS, 3 à 9 personnes</li>
+        <li>Agences créatives et numériques</li>
+        <li>Firmes conseil et professionnels</li>
+        <li>Entreprises dont le local est en travaux</li>
+        <li>Équipes en déménagement temporaire</li>
+        <li>Startups en croissance rapide</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- SUITE 300 -->
+<section class="sec sb">
+  <p class="ey or">Suite 300 · 3e étage</p>
+  <h2 class="sh or" style="margin-bottom:8px;">Ultra-lumineux.<br><em>Vue Mont-Royal.</em></h2>
+  <p class="intro">Nos espaces signature. Lumière naturelle exceptionnelle, vue directe sur le Mont-Royal, coin cuisine privatif. Bail disponible jusqu'à 2 ans pour les équipes qui s'installent dans la durée.</p>
+
+  <div class="pg2" style="margin-bottom:28px;">
+    <img src="https://i.postimg.cc/3Rvw0g38/Bureau-Suite-300-9pl-(1).jpg" alt="Suite 300 — 9 postes vue Mont-Royal">
+    <img src="https://i.postimg.cc/c4ZJ6g2d/Bureau-Suite-300-5p.jpg" alt="Suite 300 — 5 postes lumineux">
+  </div>
+
+  <div class="fs">
+    <div>
+      <p class="ey or" style="margin-bottom:12px;">Bureaux disponibles</p>
+      <div class="bl">
+        <div class="br e3">
+          <div class="brl"><span class="brn">301</span><span class="brc">5 postes</span></div>
+          <div class="brr"><span class="brf vue">Vue Mont-Royal</span><div class="brd o"></div></div>
+        </div>
+        <div class="br e3 att">
+          <div class="brl"><span class="brn">302</span><span class="brc">3 postes</span></div>
+          <div class="brr"><span class="brf vue">Vue Mont-Royal</span><span class="att-lbl">En attente</span><div class="brd grey"></div></div>
+        </div>
+        <div class="br e3 att">
+          <div class="brl"><span class="brn">303</span><span class="brc">9 postes</span></div>
+          <div class="brr"><span class="brf vue">Vue Mont-Royal</span><span class="att-lbl">En attente</span><div class="brd grey"></div></div>
+        </div>
+        <div class="br e3">
+          <div class="brl"><span class="brn">304</span><span class="brc">9 postes</span></div>
+          <div class="brr"><span class="brf vue">Vue Mont-Royal</span><div class="brd o"></div></div>
+        </div>
+        <div class="br e3">
+          <div class="brl"><span class="brn">305</span><span class="brc">12 postes</span></div>
+          <div class="brr"><span class="brf vue">Vue Mont-Royal</span><div class="brd o"></div></div>
+        </div>
+        <div class="br e3">
+          <div class="brl"><span class="brn">306</span><span class="brc">3 postes</span></div>
+          <div class="brr"><span class="brf prx">Bon prix</span><div class="brd o"></div></div>
+        </div>
+      </div>
+      <p class="br-note">Les bureaux en attente font l'objet d'une confirmation sous 48h. Contactez-nous pour obtenir la priorité.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="fhc c3">
+        <h3>Avantages exclusifs</h3>
+        <ul>
+          <li>Vue directe sur le Mont-Royal</li>
+          <li>Lumière naturelle toute la journée</li>
+          <li>Coin cuisine privatif inclus</li>
+          <li>Bail disponible jusqu'à 2 ans</li>
+          <li>Crédits de location maximaux</li>
+          <li>Idéal pour implantation bureau Montréal</li>
+        </ul>
+      </div>
+      <div class="suite">
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--o);margin-bottom:8px;">Option exclusive</p>
+        <h3>Suite privée complète</h3>
+        <p>Combinez plusieurs bureaux pour créer votre propre étage privatif au 3e. Vue panoramique Mont-Royal, espace sur mesure, identité visuelle personnalisée. Idéal pour les équipes de 15 à 30 personnes.</p>
+        <div class="suite-tags">
+          <span class="suite-tag">15 à 30 personnes</span>
+          <span class="suite-tag">Étage privatif</span>
+          <span class="suite-tag">Coin cuisine</span>
+          <span class="suite-tag">Bail 2 ans</span>
+          <span class="suite-tag">Sur mesure</span>
+        </div>
+        <a href="mailto:olivier.daniel@montrealcowork.com?subject=Suite privée 3e étage — demande de soumission" class="suite-btn">Nous contacter pour cette option</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- SALLES & CABINES -->
+<section class="sec sw">
+  <p class="ey">Espaces partagés</p>
+  <h2 class="sh" style="margin-bottom:24px;">Salles de réunion<br><em>&amp; cabines privées.</em></h2>
+  <div class="sr" style="margin-bottom:12px;">
+    <div class="sr-img"><img src="https://i.postimg.cc/Bn2W9XY3/IMG-5376.jpg" alt="Salle de réunion MCW"></div>
+    <div class="sr-txt sr-bg-b">
+      <h3>Salles de réunion professionnelles</h3>
+      <p>Des salles vitrées et équipées disponibles sur réservation. L'endroit idéal pour vos présentations clients, entretiens ou réunions d'équipe.</p>
+      <div class="sr-feats">
+        <div class="sr-f">Écran de présentation intégré</div>
+        <div class="sr-f">Isolation acoustique professionnelle</div>
+        <div class="sr-f">Réservation en ligne, disponible 24h/7j</div>
+        <div class="sr-f">Capacité de 4 à 12 personnes</div>
+        <div class="sr-f">Crédits inclus selon votre forfait</div>
+      </div>
+    </div>
+  </div>
+  <div class="sr">
+    <div class="sr-txt sr-bg-dk">
+      <h3>20 cabines téléphoniques</h3>
+      <p>Insonorisées et disponibles pour tous les membres. Pour vos appels confidentiels, entretiens, ou moments de concentration.</p>
+      <div class="sr-feats">
+        <div class="sr-f">20 cabines réparties dans l'espace</div>
+        <div class="sr-f">Isolation acoustique complète</div>
+        <div class="sr-f">Accès libre, inclus dans votre forfait</div>
+        <div class="sr-f">Idéal pour appels clients et entretiens</div>
+      </div>
+    </div>
+    <div class="sr-img"><img src="https://i.postimg.cc/TPT4zQWG/IMG-5434.jpg" alt="Cabines téléphoniques MCW"></div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- AVANTAGES -->
+<section class="sec sb">
+  <p class="ey">Ce qui nous distingue</p>
+  <h2 class="sh" style="margin-bottom:28px;">Au-delà de<br><em>l'espace de travail.</em></h2>
+  <div class="ag">
+    <div class="ac">
+      <span class="ac-tag">Localisation</span>
+      <h3>Plateau Mont-Royal</h3>
+      <p>Adresse prestige sur Saint-Denis. Métro, bus, vélo. Au coeur du quartier le plus dynamique de Montréal.</p>
+    </div>
+    <div class="ac">
+      <span class="ac-tag">Café intégré</span>
+      <h3>Rencontrez vos clients ici</h3>
+      <p>Un vrai café dans l'espace. Vos réunions clients se tiennent sans sortir du bâtiment, dans une ambiance chaleureuse et professionnelle.</p>
+    </div>
+    <div class="ac">
+      <span class="ac-tag">Cabines privées</span>
+      <h3>20 cabines téléphoniques</h3>
+      <p>Accès illimité pour vos appels confidentiels et moments de concentration. Inclus dans votre forfait, selon vos crédits.</p>
+    </div>
+    <div class="ac">
+      <span class="ac-tag">Accès &amp; sécurité</span>
+      <h3>Bureau 100% privé</h3>
+      <p>Accès sécurisé par badge pour toute votre équipe. Confidentialité garantie. Espace personnalisable à votre image.</p>
+    </div>
+    <div class="ac">
+      <span class="ac-tag">Connectivité</span>
+      <h3>Internet haute vitesse</h3>
+      <p>Connexion fibre dédiée et Wi-Fi professionnel. Support technique disponible sur place. Votre productivité n'est jamais limitée.</p>
+    </div>
+    <div class="ac">
+      <span class="ac-tag">Certification</span>
+      <h3>B Corp certifié</h3>
+      <p>Travailler ici, c'est afficher vos valeurs. Un argument fort pour attirer les meilleurs talents et impressionner vos clients.</p>
+    </div>
+    <div class="ac">
+      <span class="ac-tag">Communauté</span>
+      <h3>500+ membres actifs</h3>
+      <p>Rejoignez un réseau d'entrepreneurs et de professionnels. Les opportunités de collaboration naissent naturellement.</p>
+    </div>
+    <div class="ac">
+      <span class="ac-tag">Opérationnel Jour 1</span>
+      <h3>Prêt à l'emploi</h3>
+      <p>Badge, Wi-Fi, adresse postale, café — tout est opérationnel dès votre arrivée. Zéro friction pour vous et votre équipe.</p>
+    </div>
+    <div class="ac">
+      <span class="ac-tag">Flexibilité</span>
+      <h3>Bureau disponible demain</h3>
+      <p>Votre local est en travaux? Votre bail se termine? Ici, pas de chantier, pas d'attente. Vous vous installez quand vous voulez.</p>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- COMMUNAUTE -->
+<section class="sec sw" id="communaute">
+  <p class="ey">La communauté MCW</p>
+  <h2 class="sh" style="margin-bottom:20px;">Plus qu'un bureau —<br><em>un écosystème vivant.</em></h2>
+  <div class="cb">
+    <div class="cb-img"><img src="https://i.postimg.cc/yYStcDzt/IMG-5386.jpg" alt="Terrasse networking MCW"></div>
+    <div class="cb-txt">
+      <h3>500+ membres actifs sur le Plateau</h3>
+      <p>Rejoindre MCW, c'est rejoindre un réseau. Des événements chaque semaine, du networking spontané, des partenariats qui naissent entre membres.</p>
+      <div class="cb-stats">
+        <div class="cbs"><span class="num">500+</span><span class="lbl">Membres</span></div>
+        <div class="cbs"><span class="num">7 ans</span><span class="lbl">D'expertise</span></div>
+        <div class="cbs"><span class="num">150</span><span class="lbl">Cap. événements</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg4">
+    <img src="https://i.postimg.cc/BvCdbRfM/IMG-5378.jpg" alt="Travail collaboratif MCW">
+    <img src="https://i.postimg.cc/8Py1ZyKW/IMG-5431.jpg" alt="Activité membres MCW">
+    <img src="https://i.postimg.cc/52BrKDyy/IMG-5396.jpg" alt="Équipe MCW">
+    <img src="https://i.postimg.cc/Bn2W9XY3/IMG-5376.jpg" alt="Salle réunion MCW">
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- INCLUS -->
+<section class="sec sb" id="inclus">
+  <p class="ey">Tout compris</p>
+  <h2 class="sh" style="margin-bottom:28px;">Ce qui est inclus<br><em>dans chaque bureau.</em></h2>
+  <div class="ig">
+    <div class="ic">
+      <span class="ic-icon">Wifi</span>
+      <h4>Internet fibré dédié</h4>
+      <p>Connexion ultra-rapide et support technique sur place</p>
+    </div>
+    <div class="ic">
+      <span class="ic-icon">Adresse</span>
+      <h4>Adresse commerciale</h4>
+      <p>Officielle sur Saint-Denis avec réception de courrier</p>
+    </div>
+    <div class="ic">
+      <span class="ic-icon">24h / 7j</span>
+      <h4>Accès illimité</h4>
+      <p>Badge sécurisé pour toute votre équipe, en tout temps</p>
+    </div>
+    <div class="ic">
+      <span class="ic-icon">Café</span>
+      <h4>Café &amp; espaces communs</h4>
+      <p>Accès au café et aux zones communes équipées</p>
+    </div>
+    <div class="ic">
+      <span class="ic-icon">Salles</span>
+      <h4>Crédits salles de réunion</h4>
+      <p>Inclus selon votre forfait — plus vous vous engagez, plus vous bénéficiez</p>
+    </div>
+    <div class="ic">
+      <span class="ic-icon">Cabines</span>
+      <h4>Crédits cabines privées</h4>
+      <p>20 cabines insonorisées, incluses selon votre forfait</p>
+    </div>
+    <div class="ic">
+      <span class="ic-icon">Réseau</span>
+      <h4>Événements membres</h4>
+      <p>Networking, ateliers, conférences et activités communauté</p>
+    </div>
+    <div class="ic">
+      <span class="ic-icon">En ligne</span>
+      <h4>Gestion simplifiée</h4>
+      <p>Contrat, facturation et réservations gérés en ligne</p>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- DUREES -->
+<section class="sec sw">
+  <p class="ey">Flexibilité réelle</p>
+  <h2 class="sh" style="margin-bottom:28px;">La bonne durée<br><em>pour vous.</em></h2>
+  <div class="dg">
+    <div class="dc">
+      <p class="dl">Option</p>
+      <h3 class="dt">Semaine</h3>
+      <p class="dd">Pour les mandats courts, équipes en déplacement ou projets temporaires.</p>
+    </div>
+    <div class="dc">
+      <p class="dl">Option</p>
+      <h3 class="dt">Mensuel</h3>
+      <p class="dd">Sans engagement fixe. La liberté totale, avec flexibilité maximale.</p>
+    </div>
+    <div class="dc">
+      <p class="dl">Option</p>
+      <h3 class="dt">6 mois</h3>
+      <p class="dd">L'équilibre entre flexibilité et stabilité. Crédits bonifiés inclus.</p>
+    </div>
+    <div class="dc st">
+      <span class="dbg">Meilleur rapport</span>
+      <p class="dl">Option</p>
+      <h3 class="dt">1 an</h3>
+      <p class="dd">Notre engagement de référence. Crédits premium et tarif optimal.</p>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--mt);margin-top:12px;font-style:italic;text-align:center;">Suite 300 uniquement — bail disponible jusqu'à 2 ans avec crédits de location maximaux.</p>
+</section>
+
+<div class="hr"></div>
+
+<!-- CIBLES -->
+<section class="sec sb">
+  <p class="ey">Pour qui</p>
+  <h2 class="sh" style="margin-bottom:28px;">Nos espaces<br><em>vous correspondent.</em></h2>
+  <div class="cg">
+    <div class="cc">
+      <span class="cc-tag">Tech &amp; SaaS</span>
+      <h3>Startups et scale-ups</h3>
+      <p>De 4 à 30 personnes. Le Plateau est leur quartier naturel. MCW devient leur quartier général.</p>
+      <div class="ctgs"><span class="ctg">4–30 employés</span><span class="ctg">Croissance</span></div>
+    </div>
+    <div class="cc">
+      <span class="cc-tag">Créatif &amp; numérique</span>
+      <h3>Agences et studios</h3>
+      <p>Agences numériques, design, marketing, communications. L'ambiance Plateau les inspire au quotidien.</p>
+      <div class="ctgs"><span class="ctg">Numérique</span><span class="ctg">Créatif</span></div>
+    </div>
+    <div class="cc hl">
+      <span class="cc-tag">Urgence</span>
+      <h3>Entreprises en travaux</h3>
+      <p>Local en rénovation? Bail qui se termine? Bureau disponible demain — sans chantier, sans attente, sans friction.</p>
+      <div class="ctgs"><span class="ctg">Temporaire</span><span class="ctg">Dès la semaine</span></div>
+    </div>
+    <div class="cc">
+      <span class="cc-tag">Professionnel</span>
+      <h3>Conseil &amp; expertises</h3>
+      <p>Firmes conseil, consultants, cabinets spécialisés. Une adresse et un environnement qui inspirent confiance.</p>
+      <div class="ctgs"><span class="ctg">Confidentiel</span><span class="ctg">Prestige</span></div>
+    </div>
+    <div class="cc">
+      <span class="cc-tag">International</span>
+      <h3>Entreprises étrangères</h3>
+      <p>Ouverture de bureau au Canada, implantation à Montréal. Un point d'atterrissage clé en main, opérationnel Jour 1.</p>
+      <div class="ctgs"><span class="ctg">Implantation</span><span class="ctg">International</span></div>
+    </div>
+    <div class="cc">
+      <span class="cc-tag">Scalable</span>
+      <h3>Équipes en croissance</h3>
+      <p>En scaling rapide? Grandissez ou réduisez selon votre réalité, sans changer d'adresse ni de contrat complexe.</p>
+      <div class="ctgs"><span class="ctg">Flexible</span><span class="ctg">Sans friction</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="ctas" id="contact">
+  <h2>Prêts à voir vos<br><em>nouveaux bureaux?</em></h2>
+  <p>Une visite vaut mille emails. Écrivez-nous et nous vous proposons un créneau cette semaine.</p>
+  <div class="cpls">
+    <a href="mailto:olivier.daniel@montrealcowork.com?subject=Demande de soumission — bureau privé MCW" class="cpl">
+      <div><span class="pla">Demander une soumission</span><span class="pva">olivier.daniel@montrealcowork.com</span></div>
+    </a>
+    <a href="mailto:olivier.daniel@montrealcowork.com?subject=Visite — bureaux privés MCW" class="cpl">
+      <div><span class="pla">Planifier une visite</span><span class="pva">olivier.daniel@montrealcowork.com</span></div>
+    </a>
+    <div class="cpl">
+      <div><span class="pla">Adresse</span><span class="pva">4388 Saint-Denis, Montréal</span></div>
+    </div>
+    <a href="tel:+14388612002" class="cpl">
+      <div><span class="pla">Téléphone</span><span class="pva">438-861-2002</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ft">
+  <div class="flo">Montréal <em>CoWork</em></div>
+  <div class="fbs">
+    <span class="fb">B Corp Certified</span>
+    <span class="fb">Fondé en 2017</span>
+    <span class="fb">Plateau Mont-Royal</span>
+    <span class="fb">45 000 pi²</span>
+  </div>
+</footer>
+
+</body>
+</html>
